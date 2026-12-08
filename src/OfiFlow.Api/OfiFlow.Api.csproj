@@ -11,7 +11,7 @@
       Logs a fichero (ADR-015). Trae el sink de fichero y el formateador JSON; la consola sigue siendo
       la de Microsoft. Versión de noviembre de 2025: publicada hace más de tres meses.
     -->
-    <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <!--
       Solo la pantalla (Swagger UI), sin dependencias propias: lee el documento OpenAPI que ya genera
       Microsoft.AspNetCore.OpenApi. Se registra únicamente en Development (Program.cs). Versión
