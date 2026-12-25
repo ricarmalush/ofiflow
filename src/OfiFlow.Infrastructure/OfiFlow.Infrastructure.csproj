@@ -36,6 +36,15 @@
       dependa de una Pkcs corregida (ADR-010, NuGetAudit con NU1903 como error).
     -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <!--
+      Dependencias transitivas con vulnerabilidades de severidad alta en las versiones 11.0.0 de
+      System.Text.Json y Microsoft.Bcl.Cryptography (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89; corregidas
+      en la 11.0.1). Se fijan aquí como dependencias directas porque NuGet elige la versión más cercana
+      al proyecto, y la 11.0.1 también sustituye a la 10.0.2 que arrastraba otra dependencia. Quitar estas líneas
+      cuando las dependencias que las piden publiquen versiones corregidas (ADR-010, NuGetAudit con NU1903).
+    -->
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
 
 </Project>
