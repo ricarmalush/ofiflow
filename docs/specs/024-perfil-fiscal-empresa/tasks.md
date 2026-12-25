@@ -34,7 +34,7 @@
 - [x] **Tests de Infrastructure (SQL Server real):** el filtro por empresa, el índice único por empresa, **dos altas simultáneas** (queda un perfil y ningún `500`), la ida y vuelta de los textos y el plan de la lectura por `TenantId`.
 - [x] **Mutaciones:** cada paso del algoritmo del NIF/NIE/CIF (el módulo, la tabla de letras, el mapeo de X/Y/Z, el control por tipo de entidad), la normalización, el rango de provincias, cada límite y obligatorio, el opcional que no se borra, `IsComplete`, el filtro por empresa quitado, el índice único quitado, el permiso que falta a un rol o sobra a `Technician`.
 - [x] **[manual]** Se hace en el **bloque 4**.
-- [ ] [externo] Commit del bloque 1
+- [x] [externo] Commit del bloque 1 (fusionado en `master` con la PR #66, backend; frontend #7)
 
 ### Bloque 2 — La API y sus pruebas de extremo a extremo (Api)
 - [x] **Los dos endpoints** (`GET` y `PUT /api/v1/company/profile`) con `200`/`204`, `Cache-Control: no-store` en la lectura, el cuerpo **sin** `tenantId`, documentados en OpenAPI y en el `.http`.
@@ -58,7 +58,7 @@
 - [x] **ADR-027** «Perfil fiscal de la empresa» (decisiones D4 a D8, el modelo de amenazas y los riesgos aceptados) y anotaciones «Ampliada por» en ADR-012 (los dos permisos y las 100 celdas) y ADR-002 (una entidad más de la empresa).
 - [x] **Manual:** capítulos afectados (modelo, permisos, API, errores, eventos, tests) y anexo; recuentos (20 permisos, 100 celdas, 57 operaciones, 66 códigos de error, 54 eventos) comprobados contra el código.
 - [x] **Spec y tasks cerradas**, `README.md` y `docs/README.md` al día; la ADR-026 y las specs siguientes renumeradas (PDF → 025, correo → 026).
-- [ ] [externo] Commit del bloque 4, push de las dos ramas y PR (solo con orden expresa)
+- [x] [externo] Commit del bloque 4, push de las dos ramas y PR (fusionados: backend #66, frontend #7)
 
 ---
 
