@@ -14,7 +14,7 @@ public static class RolePermissions
         // Owner tiene todos los permisos por esta tabla, no por una excepción en el código (spec 008 R3).
         // Se listan uno a uno a propósito: un permiso nuevo no se concede a nadie, ni al Owner, hasta que se decide.
         [TenantRole.Owner] = Set(
-            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersDelete,
+            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersDelete, Permission.CustomersReadFiscal,
             Permission.JobsRead, Permission.JobsWrite, Permission.JobsAssign, Permission.JobsSchedule, Permission.JobsCancel, Permission.JobsExecute,
             Permission.UsersRead, Permission.UsersManage, Permission.MfaManage, Permission.AccountRead, Permission.AccountCloseSessions, Permission.AccountChangePassword,
             Permission.QuotesRead, Permission.QuotesWrite, Permission.QuotesIssue,
@@ -23,7 +23,7 @@ public static class RolePermissions
         // Mismos permisos que Owner. Se diferencian en a quién pueden gestionar (ManageableRoles, spec 009):
         // el Admin no gestiona a otros Admin.
         [TenantRole.Admin] = Set(
-            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersDelete,
+            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersDelete, Permission.CustomersReadFiscal,
             Permission.JobsRead, Permission.JobsWrite, Permission.JobsAssign, Permission.JobsSchedule, Permission.JobsCancel, Permission.JobsExecute,
             Permission.UsersRead, Permission.UsersManage, Permission.MfaManage, Permission.AccountRead, Permission.AccountCloseSessions, Permission.AccountChangePassword,
             Permission.QuotesRead, Permission.QuotesWrite, Permission.QuotesIssue,
@@ -32,7 +32,7 @@ public static class RolePermissions
         // Gestiona el trabajo diario, pero no borra clientes (borrado físico e irreversible). Ve quién hay en
         // la empresa (para asignar trabajos), pero no gestiona usuarios.
         [TenantRole.Manager] = Set(
-            Permission.CustomersRead, Permission.CustomersWrite,
+            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersReadFiscal,
             Permission.JobsRead, Permission.JobsWrite, Permission.JobsAssign, Permission.JobsSchedule, Permission.JobsCancel, Permission.JobsExecute,
             Permission.UsersRead, Permission.MfaManage, Permission.AccountRead, Permission.AccountCloseSessions, Permission.AccountChangePassword,
             Permission.QuotesRead, Permission.QuotesWrite, Permission.QuotesIssue,
@@ -41,7 +41,7 @@ public static class RolePermissions
         // Personal de oficina: da de alta y modifica clientes y trabajos, pero no asigna, cancela ni ejecuta. Prepara presupuestos (los ve y los escribe) pero no los
         // compromete: enviar, aceptar y rechazar es Quotes.Issue (spec 023 D11).
         [TenantRole.Employee] = Set(
-            Permission.CustomersRead, Permission.CustomersWrite,
+            Permission.CustomersRead, Permission.CustomersWrite, Permission.CustomersReadFiscal,
             Permission.JobsRead, Permission.JobsWrite, Permission.MfaManage, Permission.AccountRead, Permission.AccountCloseSessions, Permission.AccountChangePassword,
             Permission.QuotesRead, Permission.QuotesWrite,
             Permission.CompanyRead),

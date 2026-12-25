@@ -84,6 +84,15 @@
   <data name="customer.phone_invalid" xml:space="preserve">
     <value>El teléfono no tiene un formato válido.</value>
   </data>
+  <data name="customer.tax_id_invalid" xml:space="preserve">
+    <value>El NIF, NIE o CIF del cliente no es válido. Revisa los números y la letra o dígito final.</value>
+  </data>
+  <data name="customer.postal_code_invalid" xml:space="preserve">
+    <value>El código postal del domicilio fiscal debe tener cinco cifras y empezar por una provincia entre 01 y 52.</value>
+  </data>
+  <data name="customer.fiscal_address_incomplete" xml:space="preserve">
+    <value>Para el domicilio fiscal hacen falta la dirección, el código postal y la ciudad, o ninguno de los tres.</value>
+  </data>
   <data name="customer.not_found" xml:space="preserve">
     <value>No se ha encontrado el cliente.</value>
   </data>

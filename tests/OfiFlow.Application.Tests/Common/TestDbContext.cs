@@ -69,6 +69,13 @@ public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbC
 
             builder.Property(c => c.Phone)
                 .HasConversion(phone => phone == null ? null : phone.Value, value => value == null ? null : PhoneNumber.Create(value));
+
+            // Datos fiscales (spec 027): mismas conversiones que CustomerConfiguration.
+            builder.Property(c => c.TaxId)
+                .HasConversion(taxId => taxId == null ? null : taxId.Value, value => value == null ? null : SpanishTaxId.Create(value));
+
+            builder.Property(c => c.FiscalPostalCode)
+                .HasConversion(code => code == null ? null : code.Value, value => value == null ? null : SpanishPostalCode.Create(value));
         });
 
         modelBuilder.Entity<User>(builder =>
