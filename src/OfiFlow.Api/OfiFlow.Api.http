@@ -205,7 +205,13 @@ Content-Type: application/json
   "email": "juan.perez@example.com",
   "phone": "+34 600 000 000",
   "address": "Calle Mayor 1",
-  "notes": "Tiene perro"
+  "notes": "Tiene perro",
+  "legalName": "Juan Pérez García",
+  "taxId": "12345678Z",
+  "fiscalAddressLine": "Calle Mayor 1",
+  "fiscalPostalCode": "28001",
+  "fiscalCity": "Madrid",
+  "fiscalProvince": "Madrid"
 }
 
 @customerId = {{createCustomer.response.body.$.id}}
@@ -214,11 +220,11 @@ Content-Type: application/json
 GET {{host}}/api/v1/customers
 Authorization: Bearer {{tokenA}}
 
-### Ver un cliente por Id
+### Ver un cliente por Id (con Customers.ReadFiscal trae el bloque "fiscal"; sin el permiso la clave no aparece)
 GET {{host}}/api/v1/customers/{{customerId}}
 Authorization: Bearer {{tokenA}}
 
-### Modificar un cliente (204 sin cuerpo)
+### Modificar un cliente (204 sin cuerpo). El bloque fiscal se sustituye entero: un campo fiscal que no se manda BORRA el anterior (spec 027 R6)
 PUT {{host}}/api/v1/customers/{{customerId}}
 Authorization: Bearer {{tokenA}}
 Content-Type: application/json
@@ -228,7 +234,13 @@ Content-Type: application/json
   "email": "juan.perez@example.com",
   "phone": "+34 600 000 000",
   "address": "Calle Mayor 1, 2º B",
-  "notes": null
+  "notes": null,
+  "legalName": "Juan Pérez García",
+  "taxId": "12345678Z",
+  "fiscalAddressLine": "Calle Mayor 1",
+  "fiscalPostalCode": "28001",
+  "fiscalCity": "Madrid",
+  "fiscalProvince": "Madrid"
 }
 
 ###############################################################################

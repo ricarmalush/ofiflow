@@ -43,6 +43,11 @@ public sealed class Customer : AggregateRoot, ITenantOwned, IAuditable
 
     public string? FiscalProvince { get; private set; }
 
+    /// <summary>Hay algún dato fiscal guardado (aunque sea uno solo). Sirve para saber si un cambio rellena o borra el bloque.</summary>
+    public bool HasFiscalInfo =>
+        LegalName is not null || TaxId is not null || FiscalAddressLine is not null
+        || FiscalPostalCode is not null || FiscalCity is not null || FiscalProvince is not null;
+
     public DateTime CreatedAt { get; set; }
 
     public DateTime? UpdatedAt { get; set; }
@@ -99,8 +104,9 @@ public sealed class Customer : AggregateRoot, ITenantOwned, IAuditable
     /// Sustituye el bloque fiscal entero (spec 027 R6): un opcional ausente borra el anterior. Las reglas
     /// viven aquí: el domicilio es todo o nada (R4) y los textos van recortados, con un vacío convertido en <c>null</c> (R7).
     /// Los objetos de valor llegan ya construidos, así que el NIF y el código postal ya son válidos.
+    /// Devuelve <c>true</c> si cambió algún valor; sin cambio no hay evento de auditoría (spec 027 R12).
     /// </summary>
-    public void UpdateFiscalInfo(
+    public bool UpdateFiscalInfo(
         string? legalName,
         SpanishTaxId? taxId,
         string? fiscalAddressLine,
@@ -117,12 +123,24 @@ public sealed class Customer : AggregateRoot, ITenantOwned, IAuditable
             throw new DomainException(CustomerErrors.FiscalAddressIncomplete);
         }
 
-        LegalName = Optional(legalName, LegalNameMaxLength, nameof(legalName));
+        var legal = Optional(legalName, LegalNameMaxLength, nameof(legalName));
+        var province = Optional(fiscalProvince, FiscalProvinceMaxLength, nameof(fiscalProvince));
+
+        var changed = LegalName != legal
+            || !Equals(TaxId, taxId)
+            || FiscalAddressLine != line
+            || !Equals(FiscalPostalCode, fiscalPostalCode)
+            || FiscalCity != city
+            || FiscalProvince != province;
+
+        LegalName = legal;
         TaxId = taxId;
         FiscalAddressLine = line;
         FiscalPostalCode = fiscalPostalCode;
         FiscalCity = city;
-        FiscalProvince = Optional(fiscalProvince, FiscalProvinceMaxLength, nameof(fiscalProvince));
+        FiscalProvince = province;
+
+        return changed;
     }
 
     private static string? Optional(string? value, int maxLength, string name)

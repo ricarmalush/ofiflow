@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using OfiFlow.Application.Customers;
 using OfiFlow.Application.Customers.Commands.CreateCustomer;
 using OfiFlow.Application.Customers.Commands.UpdateCustomer;
@@ -110,7 +111,7 @@ public class CustomerFiscalInfoApplicationTests
         db.Customers.Add(created);
         await db.SaveChangesAsync(CancellationToken.None);
 
-        var handler = new UpdateCustomerCommandHandler(db);
+        var handler = new UpdateCustomerCommandHandler(db, new FakeCurrentUser(TenantRole.Owner, tenantId: tenantId), NullLogger<UpdateCustomerCommandHandler>.Instance);
         await handler.Handle(new UpdateCustomerCommand(created.Id, "Juan Pérez", null, null, null, null), CancellationToken.None);
 
         var customer = await db.Customers.FirstAsync(c => c.Id == created.Id);

@@ -56,7 +56,7 @@ Cuatro bloques, el mismo orden que la 024:
 - **R9. Escribir el bloque fiscal es `Customers.Write`**, el que ya existe. No se añade un permiso de escritura aparte: quien puede dar de alta y modificar un cliente puede completar sus datos de facturación, y `Customers.Write` ya lo tienen `Owner`, `Admin`, `Manager` y `Employee`, los mismos cuatro de la R8. Un `Technician` no tiene `Customers.Write`, así que no puede escribirlos aunque lo intente.
 - **R10. Todo es de la empresa del token.** Sin cambios: el filtro global ya cubre `Customer`.
 - **R11. La puerta del segundo factor se aplica sola** (ADR-024): ninguna operación de clientes está en la lista cerrada.
-- **R12. Un evento nuevo, `1410`** («datos fiscales de un cliente modificados»): `UserId`, `TenantId`, el `CustomerId` y si se **rellenaron** o se **borraron**. **Nunca** ningún valor: ni el NIF, ni el domicilio, ni el nombre fiscal. Ya hay 54 eventos; pasarían a **55**.
+- **R12. Un evento nuevo, `1412`** («datos fiscales de un cliente modificados»): `UserId`, `TenantId`, el `CustomerId` y si se **rellenaron** o se **borraron**. **Nunca** ningún valor: ni el NIF, ni el domicilio, ni el nombre fiscal. Ya hay 54 eventos; pasarían a **55**.
 
 ## Modelo conceptual
 
@@ -73,7 +73,7 @@ Customer (ITenantOwned, IAuditable)             -- se amplía, no se crea nada
 
 Customer.UpdateFiscalInfo(...)       las invariantes (R2, R4) viven en el dominio
 Permission + CustomersReadFiscal     roles: Owner, Admin, Manager, Employee (R8)
-SecurityEventIds + CustomerFiscalInfoChanged = 1410
+SecurityEventIds + CustomerFiscalInfoChanged = 1412
 
 Endpoints: ninguno nuevo. Se amplían los de la spec 001:
 POST   /api/v1/customers            crear      (Customers.Write)
@@ -95,7 +95,7 @@ Migración AddCustomerFiscalInfo: seis columnas en Customers, todas NULL. Ningun
 - Dado un `Employee`, entonces **ve y escribe** el bloque fiscal.
 - Dado un `PUT` con un opcional ausente, entonces el valor anterior se **borra** (R6).
 - Dado un texto pasado de su límite en cualquier campo fiscal, entonces `400` de campo.
-- Dado un cambio correcto del bloque fiscal, entonces queda **un** evento `1410` con `UserId`, `TenantId`, `CustomerId` y si se rellenó o se borró, y **ningún valor** en ningún registro.
+- Dado un cambio correcto del bloque fiscal, entonces queda **un** evento `1412` con `UserId`, `TenantId`, `CustomerId` y si se rellenó o se borró, y **ningún valor** en ningún registro.
 - Dada una petición **sin sesión**, entonces `401`.
 - Dado el **listado** de clientes, entonces **no** incluye el bloque fiscal para nadie.
 
@@ -110,10 +110,10 @@ Caso multi-tenant obligatorio: un usuario del Tenant A nunca lee ni modifica los
 - **SQL crudo:** ninguno.
 - **Abuso:** sin endpoints nuevos ni operaciones costosas; el límite global ya aplica.
 - **Enumeración:** el NIF **no es único**, ni dentro de una empresa ni entre empresas. Dos clientes pueden compartirlo (un error de tecleo, o el mismo titular dado de alta dos veces) y un índice único dejaría **averiguar** qué NIF ya existe probándolos.
-- **Eventos de seguridad:** `1410` (Information), sin ningún valor.
+- **Eventos de seguridad:** `1412` (Information), sin ningún valor.
 - **Modelo de amenazas (lo importante):**
   - **Mejora:** el dato más sensible de un cliente queda **fuera del alcance del rol que más circula** (el `Technician`, que trabaja en la calle y con el móvil), sin quitarle lo que necesita para trabajar.
-  - **Riesgo aceptado:** quien tenga `Customers.Write` puede **cambiar el NIF** con el que se facturará a un cliente. El evento `1410` deja **quién y cuándo**, no qué valor. Un histórico es LATER; con las facturas emitidas el dato queda congelado en la propia factura (spec 028), que es donde importa.
+  - **Riesgo aceptado:** quien tenga `Customers.Write` puede **cambiar el NIF** con el que se facturará a un cliente. El evento `1412` deja **quién y cuándo**, no qué valor. Un histórico es LATER; con las facturas emitidas el dato queda congelado en la propia factura (spec 028), que es donde importa.
   - **Riesgo aceptado:** un NIF **bien formado** no es un NIF **que exista** ni que sea de esa persona: se valida el dígito de control, no la AEAT.
   - **Riesgo aceptado:** sin control de concurrencia en el cliente (gana la última escritura), igual que hoy.
 
@@ -127,7 +127,7 @@ Caso multi-tenant obligatorio: un usuario del Tenant A nunca lee ni modifica los
 - **D6. Omitir el bloque, no devolver `403`.** *Recomendado.* Un `Technician` tiene que seguir viendo al cliente para ir a su casa. Omitir los campos (no mandarlos en `null`) evita además que se deduzca si existen.
 - **D7. Reutilizar `SpanishTaxId` y `SpanishPostalCode`.** *Recomendado.* Mismo algoritmo, mismos 89 casos fijos, mismas reglas. Si algún día se admiten clientes extranjeros, se amplía en un solo sitio.
 - **D8. Sin unicidad del NIF.** *Recomendado.* Mismo razonamiento que ADR-027 D6, más uno propio: dos fichas del mismo titular son un caso real que no debe bloquear el alta.
-- **D9. Un evento `1410` sin valores.** *Recomendado.* Mismo patrón que el `1409`.
+- **D9. Un evento `1412` sin valores.** *Recomendado.* Mismo patrón que el `1409`.
 - **D10. El listado no lleva el bloque fiscal.** *Recomendado.* No se necesita para elegir un cliente, y así un dato sensible no viaja en cada página de resultados.
 - **D11. Orden de trabajo:** dominio y persistencia (**bloque 1**), API y pruebas de extremo a extremo (**2**), frontend (**3**) y documentación (**4**). El backend puede fusionarse solo: solo añade campos opcionales.
 - **¿Requiere ADR nueva? Sí: ADR-030**, «Datos fiscales del cliente: columnas en el cliente, el bloque oculto para el técnico y el domicilio fiscal separado del de servicio», con D1, D3, D5 y D6, y anotaciones «Ampliada por» en ADR-012 (un permiso y 105 celdas) y ADR-027 (los objetos de valor se reutilizan).

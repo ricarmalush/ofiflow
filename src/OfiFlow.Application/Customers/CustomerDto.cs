@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace OfiFlow.Application.Customers;
 
 /// <summary>
@@ -12,7 +14,8 @@ public sealed record CustomerDto(
     string? Phone,
     string? Address,
     string? Notes,
-    CustomerFiscalDto? Fiscal = null)
+    // Se omite del JSON, no se manda en null: un null delataría que el cliente tiene datos fiscales (spec 027 D6).
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] CustomerFiscalDto? Fiscal = null)
 {
     // Datos personales (ADR-009): los contactos del cliente no se imprimen en un texto de depuración.
     public override string ToString() => nameof(CustomerDto);

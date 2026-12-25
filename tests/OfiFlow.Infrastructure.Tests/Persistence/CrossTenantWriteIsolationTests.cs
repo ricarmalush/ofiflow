@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using OfiFlow.Application.Common.Exceptions;
 using OfiFlow.Application.Customers.Commands.DeleteCustomer;
 using OfiFlow.Application.Customers.Commands.UpdateCustomer;
@@ -119,7 +120,7 @@ public class CrossTenantWriteIsolationTests(SqlServerContainerFixture fixture) :
         var customerId = await SeedCustomerAsync(tenantA);
 
         var exception = await AsTenantAsync(tenantB, db =>
-            new UpdateCustomerCommandHandler(db).Handle(
+            new UpdateCustomerCommandHandler(db, new TestCurrentUser(TenantRole.Owner, Guid.NewGuid(), tenantB), NullLogger<UpdateCustomerCommandHandler>.Instance).Handle(
                 new UpdateCustomerCommand(customerId, "Cambiado por B", null, null, null, null), default));
 
         Assert.Equal(CustomerErrors.NotFound, exception.Code);
@@ -164,7 +165,7 @@ public class CrossTenantWriteIsolationTests(SqlServerContainerFixture fixture) :
 
         await using (var db = fixture.CreateDbContext(tenantA))
         {
-            await new UpdateCustomerCommandHandler(db).Handle(
+            await new UpdateCustomerCommandHandler(db, new TestCurrentUser(TenantRole.Owner, Guid.NewGuid(), tenantA), NullLogger<UpdateCustomerCommandHandler>.Instance).Handle(
                 new UpdateCustomerCommand(customerId, "Cliente A actualizado", null, null, null, null), default);
         }
 
