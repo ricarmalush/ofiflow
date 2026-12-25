@@ -17,6 +17,12 @@ public enum Permission
     /// <summary>Customers.Delete: eliminar clientes (borrado físico, irreversible: ADR-006).</summary>
     CustomersDelete,
 
+    /// <summary>
+    /// Customers.ReadFiscal: ver el bloque fiscal de un cliente (NIF, nombre fiscal y domicilio fiscal, spec 027). Sin él, el cliente se lee sin esos campos,
+    /// no con un error. Lo tienen los roles que emiten documentos; el <c>Technician</c> no (R8). Escribirlo es <see cref="CustomersWrite"/> (R9).
+    /// </summary>
+    CustomersReadFiscal,
+
     /// <summary>Jobs.Read: ver un trabajo, listar trabajos.</summary>
     JobsRead,
 

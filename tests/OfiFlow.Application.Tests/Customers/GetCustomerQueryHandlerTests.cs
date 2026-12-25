@@ -1,6 +1,7 @@
 using OfiFlow.Application.Customers.Queries.GetCustomer;
 using OfiFlow.Application.Tests.Common;
 using OfiFlow.Domain.Customers;
+using OfiFlow.Domain.Tenancy;
 
 namespace OfiFlow.Application.Tests.Customers;
 
@@ -14,7 +15,7 @@ public class GetCustomerQueryHandlerTests
         db.Customers.Add(customer);
         await db.SaveChangesAsync(CancellationToken.None);
 
-        var handler = new GetCustomerQueryHandler(db);
+        var handler = new GetCustomerQueryHandler(db, new FakeCurrentUser(TenantRole.Owner));
         var result = await handler.Handle(new GetCustomerQuery(customer.Id), CancellationToken.None);
 
         Assert.NotNull(result);
@@ -25,7 +26,7 @@ public class GetCustomerQueryHandlerTests
     public async Task Handle_ReturnsNull_WhenCustomerDoesNotExist()
     {
         await using var db = TestDbContextFactory.Create();
-        var handler = new GetCustomerQueryHandler(db);
+        var handler = new GetCustomerQueryHandler(db, new FakeCurrentUser(TenantRole.Owner));
 
         var result = await handler.Handle(new GetCustomerQuery(Guid.NewGuid()), CancellationToken.None);
 

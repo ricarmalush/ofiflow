@@ -16,6 +16,8 @@ public partial class PermissionNamesTests
         [Permission.CustomersRead] = "Customers.Read",
         [Permission.CustomersWrite] = "Customers.Write",
         [Permission.CustomersDelete] = "Customers.Delete",
+        // Spec 027: el bloque fiscal de un cliente.
+        [Permission.CustomersReadFiscal] = "Customers.ReadFiscal",
         [Permission.JobsRead] = "Jobs.Read",
         [Permission.JobsWrite] = "Jobs.Write",
         [Permission.JobsAssign] = "Jobs.Assign",

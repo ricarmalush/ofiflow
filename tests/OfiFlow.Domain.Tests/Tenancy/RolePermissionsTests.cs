@@ -20,6 +20,8 @@ public class RolePermissionsTests
         "CustomersRead      X     X     X       X        X",
         "CustomersWrite     X     X     X       X        -",
         "CustomersDelete    X     X     -       -        -",
+        // Spec 027 R8: ver el bloque fiscal de un cliente lo tienen quienes emiten documentos. Un Technician lee al cliente, pero sin esos campos.
+        "CustomersReadFiscal X X    X       X        -",
         "JobsRead           X     X     X       X        X",
         "JobsWrite          X     X     X       X        -",
         "JobsAssign         X     X     X       -        -",

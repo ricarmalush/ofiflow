@@ -208,6 +208,12 @@ public static class SecurityEventIds
     /// </summary>
     public const int QuoteEmailFailed = 1411;
 
+    /// <summary>
+    /// Alguien rellenó o borró el bloque fiscal de un cliente (spec 027 R12). Lleva el <c>UserId</c>, el <c>TenantId</c>, el <c>CustomerId</c> y si se <b>rellenó</b> o se <b>borró</b>.
+    /// <b>Nunca</b> ningún valor: ni el NIF, ni el domicilio, ni el nombre fiscal. Es el número 1412 y no el 1410 de la spec, que ya usa <see cref="QuoteEmailSent"/> (spec 026).
+    /// </summary>
+    public const int CustomerFiscalInfoChanged = 1412;
+
     // 1500-1599: segundo factor (spec 010). Ninguno registra códigos, secretos ni emails: solo Ids, el motivo y recuentos.
 
     /// <summary>Alguien pidió el secreto para activar el segundo factor de su cuenta.</summary>
