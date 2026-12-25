@@ -59,8 +59,8 @@
 - [x] Anotaciones «Ampliada por ADR-026» en **ADR-012** (los tres permisos y las 90 celdas), **ADR-006** (una entidad con líneas y concurrencia optimista) y **ADR-022** (una fecha sin hora); `docs/README.md` y el roadmap del `README.md` (la fase 3 empieza). *Hecho:* ADR-012 (los tres permisos y las 90 celdas), ADR-006 (una entidad con líneas, `ValueGeneratedNever` y el primer control de concurrencia optimista) y ADR-022 (una fecha sin hora); `docs/README.md` (ADR-026 y spec 023) y `README.md` (fase 3 empezada, ADR-001 a 026 y specs 006 a 023).
 - [x] Manual: capítulo 0 (qué se puede hacer hoy), 3 y 5 (la nueva carpeta y el aislamiento), 7 (los códigos nuevos y el recuento real), 8 (el mapa de amenazas, los permisos), 9 (cifras, la sección de la spec 023, mutaciones y lecciones), 11 (si el ejemplo de «añadir una funcionalidad» lo pide), 12 (glosario e índices) y el anexo del tribunal. *Hecho:* capítulo 0 (el concepto «Quote», su ciclo de vida y las tres filas de endpoints, y lo que aún falta), 3 (las carpetas `Quotes/` de Domain y de Application), 5 (`Quote` y `QuoteItem` entre las entidades de una empresa), 7 (`QuoteErrors` y **64 códigos** en total), 8 (los tres permisos, una sección nueva, cinco filas del mapa de amenazas, el límite 3p y las preguntas 16–18), 9 (cifras **3447 + 693**, la sección de la spec 023, cinco filas de errores reales y las preguntas 14–15), 11 (el dinero y las entidades con líneas en el paso 8), 12 (glosario, ADR-026 y spec 023) y el anexo del tribunal (una sección de nueve preguntas y una línea más en «Qué NO está hecho»).
 - [x] `spec.md` pasa a «Implementada» y este `tasks.md` queda completo, con la Definición de Done al día. *Hecho:* `spec.md` en «Implementada (2026-11-09)» y este fichero completo.
-- [ ] [externo] Commit del bloque 4 y de `tasks.md`
-- [ ] [externo] Push de las dos ramas y PR (backend y frontend), con tu orden
+- [x] [externo] Commit del bloque 4 y de `tasks.md` (fusionado en `master`, backend #65; frontend #6)
+- [x] [externo] Push de las dos ramas y PR (backend y frontend), con tu orden (backend #65, frontend #6, ya fusionados)
 
 ---
 
