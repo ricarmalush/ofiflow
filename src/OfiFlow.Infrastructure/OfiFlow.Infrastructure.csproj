@@ -20,7 +20,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="MailKit" Version="5.2.0" />
+    <PackageReference Include="MailKit" Version="5.2.1" />
     <!--
       El PDF del presupuesto (spec 025 D2). Licencia MIT SOLO hasta la 6.2.4: la 6.5.0 y la 7.0.0-preview-2 (14-10-2026) pasaron a AGPL-3.0, que obligaría a
       publicar el código de todo lo que se enlace con ellas. Por eso se fija esta versión y .github/dependabot.yml ignora las posteriores a la 6.2.
